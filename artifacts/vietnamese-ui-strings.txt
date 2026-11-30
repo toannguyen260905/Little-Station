@@ -1,0 +1,222 @@
+ giây
+ giờ 
+ mặt đang bật · Thiết lập được lưu trên trạm
+ ngày 
+ phút
+ · Cập nhật trực tiếp từ thiết bị
+ · Dữ liệu cũ
+ · Giờ +
+ · Tự cập nhật mỗi 
+ · Đang chờ cập nhật mới
+% mưa là xác suất có mưa theo giờ. Dấu * trên LCD cho biết dữ liệu cũ hoặc lần tải gần nhất có lỗi.
+<div class="chart-empty">Chưa có số đo hợp lệ trong khoảng này.</div>
+<div class="empty" style="grid-column:1/-1">Dự báo sẽ xuất hiện sau khi trạm có Internet.</div>
+<div class="empty" style="grid-column:1/-1">Dự báo đã hết hạn. Đang chờ cập nhật.</div>
+<div class="empty">Chưa có sự kiện. Nhật ký được ghi khi trạng thái cảnh báo thay đổi.</div>
+<div class="empty">Chưa tải được cấu hình. <button class="btn" id="retryConfig">Thử lại</button></div>
+<span class="dot"></span>Đã kết nối
+Bật hoặc tắt đèn nền của màn hình.
+Bật đèn nền LCD
+Bộ nhớ còn trống
+Chuyển LCD sang mặt tiếp theo
+Chuyển giao diện sáng tối
+Chuyển sáng / tối
+Chưa bật
+Chưa có
+Chưa có cảnh báo
+Chưa có mặt
+Chưa có thời điểm cập nhật.
+Chưa kết nối
+Chưa kết nối Wi-Fi
+Chưa kết nối mạng nhà
+Chưa kết nối được với trạm. Hãy kiểm tra Wi-Fi và địa chỉ IP. Dữ liệu cũ được giữ lại để bạn đối chiếu.
+Chưa nhận LCD
+Chưa nhận số đo
+Chưa tải được lịch sử: 
+Chưa đọc được cảm biến
+Chạm để xem một thời điểm.
+Chọn mẫu có sẵn rồi tùy chỉnh theo ý bạn. Hình xem trước dùng số minh họa.
+Chọn mặt có sẵn, sắp xếp thứ tự và để mỗi lần chạm mở ra đúng thông tin bạn cần.
+Chọn một trong 6 giờ tới, có xác suất mưa.
+Chọn nơi lấy thời tiết và giữ dự báo luôn được cập nhật.
+Chọn điều muốn thấy
+Chờ dữ liệu từ trạm
+Chờ thiết bị
+Các giờ sắp tới
+Có mây
+Có mưa
+Có thay đổi chưa lưu
+Cảm biến
+Cảm biến đang hoạt động
+Cảnh báo: 
+Cấu hình
+Cần bật ít nhất một mặt hiển thị.
+Cần kết nối Internet
+Cập nhật thời tiết
+DHT11 · Chưa có số đo
+DHT11 · Hoạt động
+Danh sách mặt, địa điểm và Wi-Fi được lưu trên ESP32. Đồng hồ cần Internet để lấy lại giờ sau khi mất điện.
+Dùng điểm Quy Nhơn Nam
+Dữ liệu lúc 
+Dự báo sẽ xuất hiện sau khi trạm có Internet.
+Dự báo theo giờ
+Dự báo được lấy theo tọa độ đại diện, không phải vị trí GPS của trạm. Số đo trong phòng vẫn đến từ DHT11.
+ESP32-S3 · LCD 16 × 2
+Giao diện trên trình duyệt này
+Giờ Việt Nam · Đã đồng bộ
+Giờ, ngày dương và lịch âm trong một góc nhìn.
+Giữ mặt đang xem
+Hai dòng chữ không dấu, tối đa 16 ký tự mỗi dòng.
+Hoàn tác
+Hồi phục
+Khám phá thư viện
+Không gian của bạn
+Không nhập được: 
+Không phải bản sao cấu hình của trạm.
+Không thực hiện được thao tác.
+Không đọc được cảm biến
+Kinh độ
+Kết nối Wi-Fi
+Kết nối trong mạng nhà
+Kết nối, cá nhân hóa và kiểm tra trạm của bạn.
+LCD 16 × 2
+LCD 16 × 2 · I²C
+Lưu thay đổi
+Lưu và kết nối Wi-Fi
+Lưu để áp dụng lên màn hình và thiết bị.
+Lịch Việt Nam
+Lỗi cảm biến
+Lời nhắn của bạn
+Màn hình
+Màn hình theo cách của bạn
+Môi trường trong phòng
+Mưa dông
+Mạng cấu hình
+Mật khẩu
+Mật khẩu cần ít nhất 8 ký tự, hoặc để trống nếu mạng mở.
+Mặt hiển thị
+Mặt tiếp
+Mọi thứ đang diễn ra
+Mỗi 10 giây
+Mỗi 10 phút
+Mỗi 15 giây
+Mỗi 15 phút · đề xuất
+Mỗi 30 giây
+Mỗi 30 phút
+Mỗi 5 giây
+Mỗi 60 giây
+Mỗi 60 phút
+Một chút thiết lập
+Một chạm, một góc nhìn.
+Một lần chạm chuyển sang mặt kế tiếp trong danh sách.
+Một mặt mới cho trạm.
+Một mặt tối giản với giờ chạy đến từng giây.
+Ngoài giờ đêm
+Ngoài trời
+Ngưỡng đang được theo dõi và cảnh báo môi trường đang có.
+Nhiệt độ cao
+Nhiệt độ ngoài trời, độ ẩm và biểu tượng thời tiết.
+Nhiệt độ phòng
+Nhiệt độ và độ ẩm thấp nhất, cao nhất kể từ lúc bật trạm.
+Nhiệt độ và độ ẩm đo trực tiếp từ DHT11.
+Nhìn ra ngoài cửa sổ
+Nhịp hoạt động
+Nâng cao
+Nắng
+Nội dung LCD hiện tại
+Phần cứng
+Quy Nhơn Nam
+Quy Nhơn Nam, Gia Lai
+Sau 1 phút
+Sau 2 phút
+Sau 30 giây
+Sau 5 phút
+Sau bật 
+Sáng
+Sáng tạm · còn 
+Sương mù
+Sắp xếp mặt hiển thị
+Theo hệ thống
+Thiết bị
+Thiết lập theo bạn, kể cả khi tắt nguồn.
+Thiết lập được lưu trên trạm.
+Thêm mặt
+Thêm những điều bạn muốn nhìn thấy.
+Thông tin & màn hình
+Thống kê min / max
+Thời gian hoạt động
+Thời tiết
+Thời tiết hiện tại
+Trạm hỗ trợ tối đa 16 mặt.
+Trạm môi trường
+Trạm nhỏ của mình
+Trạm nhỏ · Cấu hình
+Trạng thái cảnh báo
+Trạng thái thiết bị
+Trời quang
+Trở về mặt đầu khi không chạm
+Tuyết
+Tên Wi-Fi mới
+Tên mạng Wi-Fi 2,4 GHz
+Tên thiết bị
+Tên để nhận diện địa điểm trong giao diện.
+Tên địa điểm
+Tình trạng trạm
+Tín hiệu Wi-Fi
+Tắt · chuyển bằng chạm
+Tệp cấu hình quá lớn.
+Tối
+Tối đa 16 mặt. Cần bật ít nhất một mặt.
+Tổng quan
+Tự chuyển mặt
+Ví dụ: Quy Nhơn Nam, Gia Lai
+Vĩ độ
+Wi-Fi, cảm biến và thời gian trạm hoạt động.
+nhiệt độ
+trạm nhỏ
+Đang chờ Internet
+Đang chờ dữ liệu thời tiết
+Đang có cảnh báo
+Đang hiển thị
+Đang kiểm tra
+Đang kiểm tra kết nối
+Đang kết nối
+Đang kết nối…
+Đang lưu…
+Đang lấy trạng thái từ thiết bị…
+Đang nối: 
+Đang sáng
+Đang trong giờ đêm
+Đang tải danh sách mặt…
+Đang tải dữ liệu
+Đang tải mặt hiển thị…
+Đang tắt
+Đang vượt ngưỡng
+Điều hướng chính
+Điều hướng trên điện thoại
+Đo tại cảm biến DHT11
+Đã chuyển mặt trên LCD.
+Đã chọn điểm đại diện Quy Nhơn Nam. Lưu để áp dụng.
+Đã có mẫu đầu tiên. Biểu đồ sẽ nối khi có mẫu tiếp theo.
+Đã hoàn tác thay đổi chưa lưu.
+Đã kết thúc cảnh báo
+Đã lưu Wi-Fi. Trạm đang kết nối; IP có thể thay đổi.
+Đã lưu trên trạm và áp dụng lên LCD.
+Đã nhập vào bản chỉnh sửa. Xem lại rồi Lưu thay đổi để áp dụng.
+Đã thêm vào bản chỉnh sửa. Lưu để áp dụng.
+Đã tắt
+Đã tắt cảnh báo theo cấu hình
+Đèn nền LCD
+Đóng thư viện
+Để trống nếu mạng không có mật khẩu
+Địa chỉ trong mạng nhà
+Địa chỉ truy cập
+Địa điểm theo dõi
+Đồng bộ ngày giờ
+Đồng hồ có giây
+Đổi mạng có thể làm địa chỉ IP thay đổi. Nếu cần, giữ chạm 5 giây rồi kết nối IOT-CALENDAR và mở 192.168.4.1.
+Độ tương phản chữ được chỉnh bằng biến trở phía sau LCD.
+Độ ẩm cao
+Độ ẩm phòng
+Độ ẩm thấp
+độ ẩm

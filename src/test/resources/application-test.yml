@@ -1,0 +1,10 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:littlestation_test;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1
+  sql:
+    init:
+      mode: always
+
+station:
+  simulation-enabled: false
+  weather-live-fetch: false

@@ -1,0 +1,23 @@
+{
+  "base": "http://192.168.7.22",
+  "checks": [
+    "HTML gzip and all four offline Manrope fonts served by ESP32",
+    "Rejected all-disabled screens, invalid coordinates and >16 screens without saving",
+    "Added custom template, reordered playlist and displayed both custom rows on actual LCD",
+    "Next-screen action skipped disabled screen",
+    "Rejected stale configuration revision",
+    "Rejected unsupported custom LCD characters",
+    "Repeated live reads succeeded while sensor and Wi-Fi remained active",
+    "Saved configuration survived hardware reset; Wi-Fi and LCD reconnected"
+  ],
+  "restoredRevision": 3,
+  "uiChecks": [
+    "Desktop and 390px mobile layouts inspected in light and dark themes",
+    "Manrope loaded from ESP32 without external font services",
+    "Template gallery add/edit/save flow verified in simulated UI preview",
+    "Actual ESP32 live readings and LCD preview verified in browser",
+    "Last screen text input remains above floating bottom navigation; no horizontal overflow"
+  ],
+  "firmwareBytes": 1205529,
+  "appPartitionBytes": 1310720
+}

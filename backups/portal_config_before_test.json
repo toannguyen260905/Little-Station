@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "revision": 1,
+  "name": "Trạm nhỏ của mình",
+  "location": "Quy Nhơn Nam, Gia Lai",
+  "latitude": 13.7564,
+  "longitude": 109.2122,
+  "weatherMinutes": 15,
+  "backlight": true,
+  "autoSeconds": 0,
+  "homeSeconds": 0,
+  "screens": [
+    {
+      "kind": 0,
+      "hour": 1,
+      "enabled": true,
+      "title": "Lịch Việt Nam",
+      "line1": "",
+      "line2": ""
+    },
+    {
+      "kind": 2,
+      "hour": 1,
+      "enabled": true,
+      "title": "Thời tiết hiện tại",
+      "line1": "",
+      "line2": ""
+    },
+    {
+      "kind": 3,
+      "hour": 1,
+      "enabled": true,
+      "title": "Dự báo giờ +1",
+      "line1": "",
+      "line2": ""
+    },
+    {
+      "kind": 3,
+      "hour": 2,
+      "enabled": true,
+      "title": "Dự báo giờ +2",
+      "line1": "",
+      "line2": ""
+    },
+    {
+      "kind": 3,
+      "hour": 3,
+      "enabled": true,
+      "title": "Dự báo giờ +3",
+      "line1": "",
+      "line2": ""
+    },
+    {
+      "kind": 3,
+      "hour": 4,
+      "enabled": true,
+      "title": "Dự báo giờ +4",
+      "line1": "",
+      "line2": ""
+    },
+    {
+      "kind": 3,
+      "hour": 5,
+      "enabled": true,
+      "title": "Dự báo giờ +5",
+      "line1": "",
+      "line2": ""
+    },
+    {
+      "kind": 3,
+      "hour": 6,
+      "enabled": true,
+      "title": "Dự báo giờ +6",
+      "line1": "",
+      "line2": ""
+    },
+    {
+      "kind": 4,
+      "hour": 1,
+      "enabled": true,
+      "title": "Môi trường trong phòng",
+      "line1": "",
+      "line2": ""
+    },
+    {
+      "kind": 5,
+      "hour": 1,
+      "enabled": true,
+      "title": "Trạng thái thiết bị",
+      "line1": "",
+      "line2": ""
+    }
+  ]
+}

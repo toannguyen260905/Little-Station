@@ -1,0 +1,13 @@
+{
+  "base": "http://192.168.7.22",
+  "checks": [
+    "Pro validation rejects invalid delay, overlapping humidity thresholds and invalid night times",
+    "High-temperature alarm activates after hold; sustained exceedance does not spam events",
+    "Disabling alarm clears active state and records a transition",
+    "Both new LCD templates render actual statistics and alarm state",
+    "Night schedule turns off backlight after 30s idle; manual interaction wakes it",
+    "Real history, statistics, monotonic uptime order and CSV export verified",
+    "JSON backup excludes Wi-Fi credentials and round-trips settings"
+  ],
+  "restoredRevision": 15
+}

@@ -1,0 +1,76 @@
+#include <Wire.h>
+#include <DHT.h>
+#include <LiquidCrystal_I2C.h>
+
+constexpr uint8_t DHT_PIN = 4;
+constexpr uint8_t SDA_PIN = 8;
+constexpr uint8_t SCL_PIN = 9;
+// Blue sensor in the supplied photo appears to be a DHT11.
+DHT dht(DHT_PIN, DHT11);
+LiquidCrystal_I2C *lcd = nullptr;
+
+void setup() {
+  Serial.begin(115200);
+  delay(2000);
+  Serial.println("\nENV TEST: SDA=8 SCL=9 DHT11=4");
+  Wire.begin(SDA_PIN, SCL_PIN);
+  Wire.setClock(100000);
+  Wire.setTimeOut(50);
+  uint8_t lcdAddress = 0;
+  for (uint8_t address = 1; address < 127; ++address) {
+    Wire.beginTransmission(address);
+    if (Wire.endTransmission() == 0) {
+      Serial.printf("I2C found: 0x%02X\n", address);
+      // Only select addresses belonging to common PCF8574 LCD backpacks.
+      if (!lcdAddress && ((address >= 0x20 && address <= 0x27) ||
+                          (address >= 0x38 && address <= 0x3F))) {
+        lcdAddress = address;
+      }
+    }
+  }
+  if (lcdAddress) {
+    lcd = new LiquidCrystal_I2C(lcdAddress, 16, 2);
+    lcd->init();
+    lcd->backlight();
+    lcd->setCursor(0, 0);
+    lcd->print("ESP32-S3 READY");
+    lcd->setCursor(0, 1);
+    lcd->print("Reading DHT11...");
+    Serial.printf("LCD candidate: 0x%02X (16x2 assumed)\n", lcdAddress);
+  } else {
+    Serial.println("LCD NOT FOUND: check power, GND, SDA/SCL and level shifter.");
+  }
+  dht.begin();
+  delay(2500);
+}
+
+void loop() {
+  float humidity = dht.readHumidity();
+  float temperature = dht.readTemperature();
+  if (isnan(humidity) || isnan(temperature)) {
+    Serial.println("DHT ERROR: check 3V3, GND, DATA=GPIO4 and sensor type.");
+    if (lcd) {
+      lcd->setCursor(0, 0);
+      lcd->print("DHT11: LOI      ");
+      lcd->setCursor(0, 1);
+      lcd->print("Kiem tra day    ");
+    }
+  } else {
+    Serial.printf("Nhiet do: %.1f C | Do am: %.1f %% | Uptime: %lu s\n",
+                  temperature, humidity, millis() / 1000);
+    if (lcd) {
+      char line[17];
+      snprintf(line, sizeof(line), "Nhiet: %5.1f C", temperature);
+      lcd->setCursor(0, 0);
+      lcd->print("                ");
+      lcd->setCursor(0, 0);
+      lcd->print(line);
+      snprintf(line, sizeof(line), "Do am: %5.1f %%", humidity);
+      lcd->setCursor(0, 1);
+      lcd->print("                ");
+      lcd->setCursor(0, 1);
+      lcd->print(line);
+    }
+  }
+  delay(3000);
+}

@@ -1,0 +1,119 @@
+#include <Wire.h>
+#include <DHT.h>
+#include <LiquidCrystal_I2C.h>
+
+constexpr uint8_t DHT_PIN = 4;
+constexpr uint8_t SDA_PIN = 8;
+constexpr uint8_t SCL_PIN = 9;
+constexpr uint8_t TOUCH_PIN = 6;
+uint8_t page = 0;
+bool rawTouch = false, stableTouch = false;
+unsigned long touchChangedAt = 0, lastReadAt = 0, lastDisplayAt = 0;
+float humidity = NAN, temperature = NAN;
+bool displayDirty = true;
+// Blue sensor in the supplied photo appears to be a DHT11.
+DHT dht(DHT_PIN, DHT11);
+LiquidCrystal_I2C *lcd = nullptr;
+
+void printLine(uint8_t row, const char *text) {
+  if (!lcd) return;
+  char padded[17];
+  snprintf(padded, sizeof(padded), "%-16.16s", text);
+  lcd->setCursor(0, row);
+  lcd->print(padded);
+}
+
+void showPage() {
+  char line[32];
+  if (page == 0) {
+    if (isnan(temperature) || isnan(humidity)) {
+      printLine(0, "DHT11: LOI");
+      printLine(1, "Kiem tra day");
+    } else {
+      snprintf(line, sizeof(line), "Nhiet: %5.1f C", temperature);
+      printLine(0, line);
+      snprintf(line, sizeof(line), "Do am: %5.1f %%", humidity);
+      printLine(1, line);
+    }
+  } else {
+    printLine(0, "WiFi: CHUA CAI");
+    snprintf(line, sizeof(line), "DHT:%s %lus",
+             (isnan(temperature) || isnan(humidity)) ? "LOI" : "OK",
+             millis() / 1000);
+    printLine(1, line);
+  }
+}
+
+void setup() {
+  Serial.begin(115200);
+  delay(2000);
+  Serial.println("\nENV TEST: SDA=8 SCL=9 DHT11=4");
+  Wire.begin(SDA_PIN, SCL_PIN);
+  Wire.setClock(100000);
+  Wire.setTimeOut(50);
+  uint8_t lcdAddress = 0;
+  for (uint8_t address = 1; address < 127; ++address) {
+    Wire.beginTransmission(address);
+    if (Wire.endTransmission() == 0) {
+      Serial.printf("I2C found: 0x%02X\n", address);
+      // Only select addresses belonging to common PCF8574 LCD backpacks.
+      if (!lcdAddress && ((address >= 0x20 && address <= 0x27) ||
+                          (address >= 0x38 && address <= 0x3F))) {
+        lcdAddress = address;
+      }
+    }
+  }
+  if (lcdAddress) {
+    lcd = new LiquidCrystal_I2C(lcdAddress, 16, 2);
+    lcd->init();
+    lcd->backlight();
+    lcd->setCursor(0, 0);
+    lcd->print("ESP32-S3 READY");
+    lcd->setCursor(0, 1);
+    lcd->print("Reading DHT11...");
+    Serial.printf("LCD candidate: 0x%02X (16x2 assumed)\n", lcdAddress);
+  } else {
+    Serial.println("LCD NOT FOUND: check power, GND, SDA/SCL and level shifter.");
+  }
+  dht.begin();
+  delay(2500);
+  pinMode(TOUCH_PIN, INPUT_PULLDOWN);
+  rawTouch = stableTouch = digitalRead(TOUCH_PIN);
+  touchChangedAt = millis();
+  lastReadAt = millis() - 3000;
+  Serial.println("TOUCH READY: SIG=GPIO6, active HIGH; tap to switch pages.");
+}
+
+void loop() {
+  unsigned long now = millis();
+  bool reading = digitalRead(TOUCH_PIN);
+  if (reading != rawTouch) {
+    rawTouch = reading;
+    touchChangedAt = now;
+  }
+  if (rawTouch != stableTouch && now - touchChangedAt >= 40) {
+    stableTouch = rawTouch;
+    if (stableTouch) {
+      page = (page + 1) % 2;
+      displayDirty = true;
+      Serial.printf("TOUCH: page %u\n", page + 1);
+    }
+  }
+  if (now - lastReadAt >= 3000) {
+  lastReadAt = now;
+  humidity = dht.readHumidity();
+  temperature = dht.readTemperature();
+  if (isnan(humidity) || isnan(temperature)) {
+    Serial.println("DHT ERROR: check 3V3, GND, DATA=GPIO4 and sensor type.");
+  } else {
+    Serial.printf("Nhiet do: %.1f C | Do am: %.1f %% | Uptime: %lu s\n",
+                  temperature, humidity, millis() / 1000);
+  }
+  displayDirty = true;
+  }
+  if (displayDirty || (page == 1 && now - lastDisplayAt >= 1000)) {
+    showPage();
+    lastDisplayAt = now;
+    displayDirty = false;
+  }
+}

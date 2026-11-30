@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "revision": 9,
+  "name": "My environment station",
+  "location": "Quy Nhon Nam, Gia Lai",
+  "latitude": 13.7564,
+  "longitude": 109.2122,
+  "weatherMinutes": 15,
+  "backlight": true,
+  "autoSeconds": 0,
+  "homeSeconds": 0,
+  "pro": {
+    "alertsEnabled": true,
+    "temperatureHigh": 35,
+    "humidityLow": 30,
+    "humidityHigh": 80,
+    "holdSeconds": 30,
+    "nightEnabled": false,
+    "nightStart": 1320,
+    "nightEnd": 360,
+    "flameEnabled": true,
+    "flameActiveLow": true
+  },
+  "screens": [
+    {
+      "kind": 0,
+      "hour": 1,
+      "enabled": true,
+      "title": "Vietnamese calendar",
+      "line1": "",
+      "line2": ""
+    },
+    {
+      "kind": 2,
+      "hour": 1,
+      "enabled": true,
+      "title": "Current weather",
+      "line1": "",
+      "line2": ""
+    },
+    {
+      "kind": 3,
+      "hour": 1,
+      "enabled": true,
+      "title": "Forecast hour +1",
+      "line1": "",
+      "line2": ""
+    },
+    {
+      "kind": 3,
+      "hour": 2,
+      "enabled": true,
+      "title": "Forecast hour +2",
+      "line1": "",
+      "line2": ""
+    },
+    {
+      "kind": 3,
+      "hour": 3,
+      "enabled": true,
+      "title": "Forecast hour +3",
+      "line1": "",
+      "line2": ""
+    },
+    {
+      "kind": 3,
+      "hour": 4,
+      "enabled": true,
+      "title": "Forecast hour +4",
+      "line1": "",
+      "line2": ""
+    },
+    {
+      "kind": 3,
+      "hour": 5,
+      "enabled": true,
+      "title": "Forecast hour +5",
+      "line1": "",
+      "line2": ""
+    },
+    {
+      "kind": 3,
+      "hour": 6,
+      "enabled": true,
+      "title": "Forecast hour +6",
+      "line1": "",
+      "line2": ""
+    },
+    {
+      "kind": 4,
+      "hour": 1,
+      "enabled": true,
+      "title": "Indoor environment",
+      "line1": "",
+      "line2": ""
+    },
+    {
+      "kind": 5,
+      "hour": 1,
+      "enabled": true,
+      "title": "Device status",
+      "line1": "",
+      "line2": ""
+    }
+  ]
+}

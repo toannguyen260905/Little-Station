@@ -1,0 +1,13 @@
+{
+  "ip": "192.168.7.17",
+  "checks": [
+    "New IP template preserved and available",
+    "LCD IP matches actual station IP",
+    "Asynchronous Wi-Fi scan completed",
+    "Wi-Fi remained connected after scan",
+    "Results expose SSID/signal/security only",
+    "Pro and flame self-checks passed"
+  ],
+  "networkCount": 12,
+  "scanSeconds": 3.8
+}

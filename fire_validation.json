@@ -1,0 +1,11 @@
+{
+  "checks": [
+    "Firmware Pro and fire timer self-checks passed",
+    "Realtime fire event received over SSE",
+    "Explicit TEST source rendered on actual LCD",
+    "Overlay expired after five seconds and normal LCD returned",
+    "Manual screen changes did not interrupt the fire overlay"
+  ],
+  "streamLatencyMs": 39.0,
+  "physicalFlameNotTested": true
+}
